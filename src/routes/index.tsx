@@ -41,7 +41,7 @@ const LINKS = {
   email: "mauryashikha903@gmail.com",
   phone: "+91 6390723007",
   location: "India",
-  resume: "https://drive.google.com/file/d/1TkxZ9Nr0G9f8P3RsA8QKd8NZgQBmYTcG/view?usp=sharing",
+  resume: "https://drive.google.com/file/d/1_OysPXByNCEqwOG01uZKdzjyQk93mfdm/view?usp=sharing",
 };
 
 const NAV = [
@@ -66,7 +66,7 @@ const ROLES = [
 const WORKS = [
   {
     company: "Centelli",
-    role: "Robotic Process Automation Consultant",
+    role: "Automation Developer",
     duration: "March 2025 – Present",
     tag: "Full-time · Enterprise Automation",
     highlights: [
@@ -108,6 +108,15 @@ const PROJECTS = [
     ],
   },
   {
+    title: "OPERA-Cloud-Block-Automation",
+    description: "Automation for OPERA Cloud block workflows.",
+    tech: [],
+    github: "https://github.com/itx-mee/OPERA-Cloud-Block-Automation",
+    demo: "#",
+    hideLive: true,
+    gradient: "from-sky-500/30 via-blue-500/20 to-cyan-500/30",
+  },
+  {
     title: "Parking Lot LLD",
     description:
       "Developed an OOP CLI system in Java managing three vehicle types with thread-safe concurrent operations and dynamic billing.",
@@ -129,8 +138,8 @@ const PROJECTS = [
 const TOOLS = [
   { group: "Languages", items: ["C", "C++", "Java", "JavaScript", "VB.NET", "HTML", "CSS"] },
   { group: "Frontend", items: ["React", "Tailwind CSS", "Redux Toolkit"] },
-  { group: "Backend", items: ["Node.js", "REST APIs"] },
-  { group: "Automation", items: ["UiPath", "Postman", "Azure DevOps", "Git", "GitHub"] },
+  { group: "Backend", items: ["Node.js", "REST APIs", "SQL"] },
+  { group: "Automation", items: ["UiPath", "RPA", "Postman", "Azure DevOps", "Git", "GitHub"] },
   { group: "Core Knowledge", items: ["OOPS", "DSA", "LLD", "HLD", "Computer Networks", "DBMS"] },
 ];
 
@@ -138,9 +147,9 @@ const EDUCATION = [
   {
     title: "Bachelor of Technology",
     subtitle: "Electronics & Communication Engineering",
-    org: "G.B. Pant Government Engineering College",
+    org: "Delhi Skill & Entrepreneurship University",
     location: "New Delhi",
-    meta: "CGPA: 8.6 / 10",
+    meta: "CGPA: 8.2 / 10",
     duration: "2021 – 2025",
   },
   {
@@ -163,24 +172,34 @@ const EDUCATION = [
 
 const AWARDS = [
   {
+    title: "Global Rank 302 — LeetCode Weekly Contest 529",
+    body: "Secured global rank 302 among 28,000+ participants.",
+    icon: Trophy,
+    url: "https://leetcode.com/contest/weekly-contest-529/ranking/12/?region=global_v2",
+  },
+  {
     title: "Star Performer",
     body: "Awarded for successfully delivering 5+ Oracle OPERA Cloud migration projects.",
     icon: Trophy,
+    url: "https://www.linkedin.com/posts/shikha-maurya-25754322b_grateful-to-share-a-meaningful-milestone-ugcPost-7479079755288363008-yLdM/?utm_source=social_share_send&utm_medium=android_app&rcm=ACoAADmRBaMB22hhDpvD5bIssPKDi5O6Sx-puG0&utm_campaign=copy_link",
   },
   {
     title: "Rising Star",
     body: "Awarded during internship for the highest score among 28 trainees.",
     icon: Rocket,
+    url: "https://drive.google.com/file/d/1UTDYzu6LPfTEe6xUWgumo7bhfg49P5EH/view?usp=drivesdk",
   },
   {
     title: "UiPath Foundation Certification",
     body: "Certified in UiPath foundational RPA concepts and workflow design.",
     icon: Sparkles,
+    url: "https://drive.google.com/file/d/1KOpLCoGFEmfdlWTiD_SsFIyxktetDOxm/view",
   },
   {
     title: "UiPath Advanced RPA Developer Certification",
     body: "Certified advanced developer — orchestration, REFramework, and enterprise automation.",
     icon: Sparkles,
+    url: "https://drive.google.com/file/d/1KOpLCoGFEmfdlWTiD_SsFIyxktetDOxm/view",
   },
 ];
 
@@ -597,13 +616,15 @@ function Projects() {
                       )}
                     </div>
                   </div>
-                  <div className="relative mt-4 flex flex-wrap gap-1.5">
-                    {p.tech.map((t) => (
-                      <span key={t} className="rounded-full bg-foreground/5 px-2.5 py-1 text-xs text-muted-foreground">
-                        {t}
-                      </span>
-                    ))}
-                  </div>
+                  {p.tech.length > 0 && (
+                    <div className="relative mt-4 flex flex-wrap gap-1.5">
+                      {p.tech.map((t) => (
+                        <span key={t} className="rounded-full bg-foreground/5 px-2.5 py-1 text-xs text-muted-foreground">
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  )}
                   <p className="relative mt-4 text-sm leading-relaxed text-muted-foreground">{p.description}</p>
                   {p.features && (
                     <ul className="relative mt-4 space-y-2 text-sm text-muted-foreground">
@@ -765,7 +786,12 @@ function Awards() {
         <div className="grid gap-5 md:grid-cols-2">
           {AWARDS.map((a, i) => (
             <Reveal key={a.title} delay={i * 0.05}>
-              <div className="group glass flex h-full items-start gap-4 rounded-2xl p-5 transition-transform hover:-translate-y-1">
+                <a
+                  href={a.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group glass flex h-full items-start gap-4 rounded-2xl p-5 transition-transform hover:-translate-y-1"
+                >
                 <div className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand to-brand-2 text-primary-foreground shadow-lg shadow-brand/25">
                   <a.icon className="h-5 w-5" />
                 </div>
@@ -773,7 +799,7 @@ function Awards() {
                   <h3 className="font-display text-lg font-semibold">{a.title}</h3>
                   <p className="mt-1 text-sm text-muted-foreground">{a.body}</p>
                 </div>
-              </div>
+                </a>
             </Reveal>
           ))}
         </div>
